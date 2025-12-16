@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Select Interview Level – Job Talk AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #e0f7fa 0, #f4f7fa 40%, #ecf4ff 100%);
+      color: #222;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: linear-gradient(90deg, #00bcd4, #00acc1);
+      color: white;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      background: white;
+      color: #00a0b5;
+      cursor: pointer;
+    }
+
+    /* ---------- MAIN ---------- */
+    main {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 14px 32px rgba(15, 81, 115, 0.16);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #e0f7fa;
+      color: #007c91;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #566370;
+      margin-bottom: 28px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .option-box {
+      border: 2px solid #e0edf2;
+      border-radius: 18px;
+      padding: 26px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f9feff;
+    }
+
+    .option-box:hover {
+      border-color: #00bcd4;
+      box-shadow: 0 10px 24px rgba(0,188,212,0.25);
+      transform: translateY(-2px);
+    }
+
+    .option-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .option-desc {
+      font-size: 14px;
+      color: #607d8b;
+      line-height: 1.5;
+    }
+
+    .emoji {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">JT</div>
+    <strong>Job Talk AI</strong>
+  </div>
+  <nav>
+    <button class="nav-btn" onclick="goBack()">Back</button>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <span class="badge">Step 3 of 3 · Interview Setup</span>
+    <h2>Select Interview Level</h2>
+    <p class="subtitle">
+      Choose the difficulty level that matches your experience.  
+      This helps us generate the right kind of interview questions.
+    </p>
+
+    <div class="options">
+
+  <!-- FOUNDATIONAL -->
+  <div class="option-box" onclick="selectOption('foundational')">
+    <div class="emoji">🧠</div>
+    <div class="option-title">Foundational Interview</div>
+    <p class="option-desc">
+      Suitable for students, fresh graduates, and early-career professionals.
+      Covers core concepts, structured thinking, and communication fundamentals.
+    </p>
+  </div>
+
+  <!-- ADVANCED -->
+  <div class="option-box" onclick="selectOption('advanced')">
+    <div class="emoji">📊</div>
+    <div class="option-title">Advanced Interview</div>
+    <p class="option-desc">
+      Designed for experienced professionals.
+      Includes scenario-based, in-depth technical, and behavioral interview questions.
+    </p>
+  </div>
+
+</div>
+ </section>
+</main>
+
+<script>
+  // Auth guard
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+
+  function selectOption(level) {
+    localStorage.setItem("interviewLevel", level);
+    window.location.href = "interview.html"; // next step
+  }
+
+  function goBack() {
+    window.location.href = "company.html";
+  }
+</script>
+
+</body>
+</html>

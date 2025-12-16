@@ -1,0 +1,135 @@
+/* General Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    background-image: url('iv5.jpg'); /* keep your image name here */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Cambria', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Dark overlay on image */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* adjust transparency if needed */
+    z-index: 0;
+}
+
+/* Navbar */
+#nav {
+    width: 100%;
+    height: 50px;
+    background-color: rgba(56, 56, 56, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-right: 20px;
+    z-index: 2; /* above overlay */
+}
+
+#nav a {
+    margin: 10px;
+    text-decoration: none;
+    color: #00bcd4;  /* Light Cyan for contrast */
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+#nav a:hover {
+    color: #121212;
+    background-color: #00bcd4;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+/* Main Content */
+#content {
+    display: flex;
+    width: 80%;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    z-index: 1; /* above overlay */
+}
+
+/* Text Section (Left Side) */
+#text {
+    max-width: 50%;
+    color: #f1f1f1;
+}
+
+#text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: #00bcd4;
+}
+
+#text p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Explore Button (Right Side) */
+#button-container {
+    text-align: right;
+}
+
+#button {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#button:hover {
+    background-color: #0097a7;
+    transform: scale(1.05);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    #content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #text {
+        max-width: 100%;
+    }
+
+    #button-container {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    #button {
+        width: 100%;
+        padding: 12px 20px;
+    }
+}

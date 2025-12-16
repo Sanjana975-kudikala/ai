@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Resume – Job Talk AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #e0f7fa 0, #f4f7fa 40%, #ecf4ff 100%);
+      color: #222;
+    }
+
+    /* ---------- HEADER / NAVBAR ---------- */
+    header {
+      background: linear-gradient(90deg, #00bcd4, #00acc1);
+      color: white;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 9px 18px;
+      font-size: 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: rgba(255,255,255,0.96);
+      color: #00a0b5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      background: #008fa1;
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: #006f80;
+      color: #ffffff;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.1);
+      font-size: 13px;
+    }
+
+    .user-initial {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      color: #00a0b5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    main {
+      max-width: 900px;
+      margin: 30px auto 40px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.98);
+      border-radius: 20px;
+      padding: 30px 26px 26px;
+      box-shadow: 0 14px 32px rgba(15, 81, 115, 0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #e0f7fa;
+      color: #007c91;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    h2.title {
+      font-size: 22px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2.title span.emoji {
+      font-size: 22px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #566370;
+      margin-bottom: 20px;
+    }
+
+    .upload-wrapper {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;   /* centers horizontally */
+}
+.upload-wrapper > div {
+  width: 100%;
+  max-width: 520px;          /* keeps the upload box nicely centered */
+}
+
+    /* NEW: outer box around dropzone + button */
+    .upload-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      border: 1px solid #e0edf2;
+      box-shadow: 0 6px 16px rgba(15, 81, 115, 0.08);
+    }
+
+    .dropzone {
+      display: block;
+      border-radius: 16px;
+      border: 1.5px dashed #b0dfe7;
+      background: #f4fbfd;
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dropzone:hover {
+      border-color: #00bcd4;
+      background: #e9f8fb;
+      box-shadow: 0 8px 18px rgba(0,188,212,0.18);
+    }
+
+    .dropzone-icon {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .dropzone-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dropzone-text {
+      font-size: 13px;
+      color: #607d8b;
+      margin-bottom: 10px;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #00bcd4;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 6px 12px rgba(0,188,212,0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .file-label:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(0,188,212,0.45);
+      opacity: 0.97;
+    }
+
+    #resumeFile {
+      display: none;
+    }
+
+    .file-info {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #455a64;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #90a4ae;
+      margin-top: 4px;
+    }
+
+    .right-panel {
+      font-size: 13px;
+      color: #546e7a;
+      padding: 4px;
+    }
+
+    .right-panel h3 {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #1f3b4d;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .checkmark {
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .primary-btn {
+      margin-top: 18px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00bcd4, #00acc1);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(0,188,212,0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      width: 100%;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0,188,212,0.45);
+      opacity: 0.97;
+    }
+
+    .secondary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #00bcd4;
+      font-size: 13px;
+      font-weight: 600;
+      color: #00a0b5;
+      text-decoration: none;
+      background: #e0f7fa;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      display: none; /* hidden until upload succeeds */
+    }
+
+    .secondary-link.show {
+      display: inline-flex;
+    }
+
+    .secondary-link:hover {
+      background: #00a0b5;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .results {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e0edf2;
+      font-size: 13px;
+      color: #455a64;
+    }
+
+    .results h4 {
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #1f3b4d;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: #f0f9ff;
+      border: 1px solid #cde7ff;
+      color: #006c8b;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 840px) {
+      .upload-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        padding: 8px 14px;
+      }
+
+      main {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">JT</div>
+      <div>
+        <div class="brand-title">Job Talk AI</div>
+        <div class="brand-sub">Resume Screening • Smart Matching</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn" onclick="goTo('dashboard.html')">Dashboard</button>
+      <button class="nav-btn active" onclick="goTo('resume.html')">Upload Resume</button>
+      <button class="nav-btn" onclick="goTo('company.html')">Select Company</button>
+      <button class="nav-btn" onclick="handleLogout()">Logout</button>
+
+      <div class="user-pill">
+        <div class="user-initial" id="user-initial">U</div>
+        <span id="user-pill-name">User</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="card">
+      <span class="badge">Step 1 of 3 · Profile Setup</span>
+      <h2 class="title">
+        Upload your latest resume
+        <span class="emoji">📄</span>
+      </h2>
+      <p class="subtitle">
+        We’ll parse your resume to extract skills, experience, and education so we can tailor interview questions
+        and match you with the right roles.
+      </p>
+
+      <div class="upload-wrapper">
+        <!-- LEFT: BOX WITH DROPZONE + BUTTON -->
+        <div>
+          <form id="resumeForm" enctype="multipart/form-data">
+            <div class="upload-box">
+              <label for="resumeFile" class="dropzone">
+                <div class="dropzone-icon">⬆️</div>
+                <div class="dropzone-title">Drop your resume here</div>
+                <div class="dropzone-text">or click to browse from your device</div>
+
+                <button type="button" class="file-label">
+                  Choose file
+                </button>
+
+                <input
+                  type="file"
+                  id="resumeFile"
+                  name="resume"
+                  accept=".pdf,.docx"
+                  required
+                />
+
+                <div id="fileName" class="file-info">No file selected yet.</div>
+                <div class="hint">Supported formats: PDF, DOCX · Max size: depend on server config</div>
+              </label>
+
+              <button type="submit" class="primary-btn">
+                Upload & Analyze Resume
+              </button>
+            </div>
+          </form>
+
+          <a href="company.html" id="continueBtn" class="secondary-link">
+            Continue to Company Selection ➜
+          </a>
+        </div>
+
+       
+      <!-- Parsed result preview -->
+      <div class="results" id="results" style="display:none;">
+        <h4>Quick preview of what we found:</h4>
+        <div id="skillsRow" style="margin-top:6px;"></div>
+        <div id="educationRow" style="margin-top:6px;"></div>
+        <div id="experienceRow" style="margin-top:6px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // -------- AUTH GUARD --------
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const user = JSON.parse(localStorage.getItem("user")) || {};
+    const username = user?.username || "User";
+
+    document.getElementById("user-pill-name").textContent = username;
+    document.getElementById("user-initial").textContent =
+      (username.trim().charAt(0) || "U").toUpperCase();
+
+    function goTo(page) {
+      window.location.href = page;
+    }
+
+    function handleLogout() {
+      localStorage.setItem("loggedIn", "false");
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
+
+    // -------- FILE NAME PREVIEW --------
+    const fileInput = document.getElementById("resumeFile");
+    const fileNameEl = document.getElementById("fileName");
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        fileNameEl.textContent = `Selected: ${file.name}`;
+      } else {
+        fileNameEl.textContent = "No file selected yet.";
+      }
+    });
+
+    // -------- FORM SUBMIT (UPLOAD RESUME) --------
+    document.getElementById("resumeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const file = fileInput.files[0];
+      if (!file) {
+        alert("Please select a file to upload.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("resume", file);
+      formData.append("username", user?.username || "Unknown");
+      formData.append("email", user?.email || "Unknown");
+
+      try {
+        const res = await fetch("/upload-resume", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+
+       if (res.ok) {
+  alert("Resume uploaded & processed successfully!");
+  console.log("Extracted details:", data.extracted);
+
+  // Save extracted info for next steps
+  localStorage.setItem("resumeExtracted", JSON.stringify(data.extracted));
+
+  // OPTIONAL: save resumeUploaded flag
+  localStorage.setItem("resumeUploaded", "true");
+
+  // 👉 AUTO NAVIGATE TO COMPANY PAGE
+  setTimeout(() => {
+    window.location.href = "company.html";
+  }, 500); // small delay for smooth UX
+}
+ else {
+          alert(data.message || "Upload failed.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again.");
+      }
+    });
+
+    function showExtractedPreview(extracted = {}) {
+      const results = document.getElementById("results");
+      const skillsRow = document.getElementById("skillsRow");
+      const educationRow = document.getElementById("educationRow");
+      const experienceRow = document.getElementById("experienceRow");
+
+      results.style.display = "block";
+
+      // Skills chips
+      if (extracted.skills && extracted.skills.length) {
+        const chips = extracted.skills
+          .filter(Boolean)
+          .map(skill => `<span class="chip">${skill}</span>`)
+          .join("");
+        skillsRow.innerHTML = `<strong>Skills:</strong><div class="chip-row">${chips}</div>`;
+      } else {
+        skillsRow.innerHTML = `<strong>Skills:</strong> <span style="color:#90a4ae;">Could not detect clearly.</span>`;
+      }
+
+      // Education preview
+      if (extracted.education) {
+        educationRow.innerHTML = `<strong>Education:</strong> <span>${extracted.education}</span>`;
+      } else {
+        educationRow.innerHTML = "";
+      }
+
+      // Experience preview
+      if (extracted.experience) {
+        experienceRow.innerHTML = `<strong>Experience:</strong> <span>${extracted.experience}</span>`;
+      } else {
+        experienceRow.innerHTML = "";
+      }
+    }
+
+    // If there is already parsed data in localStorage, pre-show it
+    const savedExtracted = localStorage.getItem("resumeExtracted");
+    if (savedExtracted) {
+      try {
+        const parsed = JSON.parse(savedExtracted);
+        document.getElementById("continueBtn").classList.add("show");
+        showExtractedPreview(parsed);
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>

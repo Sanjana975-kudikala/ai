@@ -1,0 +1,1 @@
+Machine Learning, Python, TensorFlow, REST APIs, Cloud, Docker, Kubernetes, SQL

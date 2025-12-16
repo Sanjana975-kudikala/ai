@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Talk AI - Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #e0f7fa 0, #f4f7fa 40%, #ecf4ff 100%);
+      color: #222;
+    }
+
+    /* ---------- HEADER / NAVBAR ---------- */
+    header {
+      background: linear-gradient(90deg, #00bcd4, #00acc1);
+      color: white;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 9px 18px;
+      font-size: 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: rgba(255,255,255,0.96);
+      color: #00a0b5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      background: #008fa1;
+      color: #ffffff;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.1);
+      font-size: 13px;
+    }
+
+    .user-initial {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      color: #00a0b5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ---------- MAIN LAYOUT ---------- */
+    main {
+      max-width: 1100px;
+      margin: 30px auto 40px;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.98);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 12px 28px rgba(15, 81, 115, 0.12);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(15, 81, 115, 0.18);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span.emoji {
+      font-size: 24px;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      color: #566370;
+      margin-bottom: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: #e0f7fa;
+      color: #007c91;
+      font-weight: 500;
+    }
+
+    .primary-cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00bcd4, #00acc1);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,188,212,0.35);
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0,188,212,0.45);
+      opacity: 0.96;
+    }
+
+    .mini-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    /* Stats card */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 12px 12px 10px;
+      border-radius: 14px;
+      background: #f4fbfd;
+      border: 1px solid #e0f2f7;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #607d8b;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #00838f;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: #78909c;
+    }
+
+    /* Right side quick actions */
+    .list {
+      margin-top: 10px;
+      list-style: none;
+    }
+
+    .list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #455a64;
+    }
+
+    .list li:last-child {
+      border-bottom: none;
+    }
+
+    .bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #00acc1;
+    }
+
+    .link-inline {
+      color: #00acc1;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .link-inline:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        padding: 8px 14px;
+      }
+
+      main {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">JT</div>
+      <div>
+        <div class="brand-title">Job Talk AI</div>
+        <div class="brand-sub">Interview Prep • Smart Insights</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn" onclick="goTo('resume.html')">Upload Resume</button>
+      <button class="nav-btn" onclick="goTo('feedback.html')">Feedback</button>
+      <button class="nav-btn" onclick="handleLogout()">Logout</button>
+
+      <div class="user-pill">
+        <div class="user-initial" id="user-initial">U</div>
+        <span id="user-pill-name">User</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="grid">
+      <!-- Left: Welcome + CTA + Stats -->
+      <section class="card">
+        <div class="mini-badge">You're logged in 🎯</div>
+
+        <h2 class="card-title">
+          Welcome, <span id="user-name"></span>
+          <span class="emoji">👋</span>
+        </h2>
+        <p class="card-sub">
+          Ready to level up your interviews? Upload your resume, practice AI-powered questions,
+          and track your growth over time — all from one place.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">AI Interview Practice</span>
+          <span class="pill">Resume Screening</span>
+          <span class="pill">Keyword Matching</span>
+          <span class="pill">Performance Insights</span>
+        </div>
+
+        <a href="resume.html" class="primary-cta">
+          Start with Resume Upload
+          <span>➡️</span>
+        </a>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-label">Sessions</div>
+            <div class="stat-value" id="stat-sessions">0</div>
+            <div class="stat-sub">Mock interviews completed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Best Score</div>
+            <div class="stat-value" id="stat-best">—</div>
+            <div class="stat-sub">Your top performance</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Consistency</div>
+            <div class="stat-value" id="stat-streak">0</div>
+            <div class="stat-sub">Day streak</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Quick actions / guidance -->
+      <section class="card">
+        <h3 class="card-title">
+          Today’s Quick Actions
+          <span class="emoji">⚡</span>
+        </h3>
+        <p class="card-sub">
+          A simple flow to get maximum value from Job Talk AI in just a few minutes.
+        </p>
+
+        <ul class="list">
+          <li>
+            <span class="bullet"></span>
+            <span>Upload your latest resume on the <a class="link-inline" href="resume.html">Resume page</a>.</span>
+          </li>
+          <li>
+            <span class="bullet"></span>
+            <span>Select your target company & role, then start an AI-powered mock interview.</span>
+          </li>
+          <li>
+            <span class="bullet"></span>
+            <span>Answer using your voice and get instant feedback on clarity and content.</span>
+          </li>
+          <li>
+            <span class="bullet"></span>
+            <span>Review your strengths and improvement areas in the <a class="link-inline" href="feedback.html">Feedback section</a>.</span>
+          </li>
+        </ul>
+
+        <p class="card-sub" style="margin-top: 16px;">
+          Tip: Practice at least <strong>15–20 minutes a day</strong> for a week to see a big confidence boost before real interviews.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Redirect to login if not logged in
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const user = JSON.parse(localStorage.getItem("user")) || {};
+    const username = user?.username || "User";
+    const email = user?.email || "";
+
+    // Set welcome text
+    document.getElementById("user-name").textContent = username;
+    document.getElementById("user-pill-name").textContent = username;
+
+    // Initial letter in avatar
+    const initial = (username.trim().charAt(0) || "U").toUpperCase();
+    document.getElementById("user-initial").textContent = initial;
+
+    function goTo(page) {
+      window.location.href = page;
+    }
+
+    function handleLogout() {
+      localStorage.setItem("loggedIn", "false");
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
+
+    // ------- Load stats from backend -------
+    async function loadDashboardStats() {
+      // If somehow no email, keep defaults
+      if (!email) return;
+
+      try {
+        const res = await fetch(`/dashboard-stats?email=${encodeURIComponent(email)}`);
+        if (!res.ok) {
+          console.error("Failed to fetch stats");
+          return;
+        }
+
+        const data = await res.json();
+        const totalSessions = data.totalSessions ?? 0;
+        const bestScore = (data.bestScore === null || data.bestScore === undefined)
+          ? "—"
+          : data.bestScore;
+        const streak = data.streak ?? 0;
+
+        document.getElementById("stat-sessions").textContent = totalSessions;
+        document.getElementById("stat-best").textContent = bestScore;
+        document.getElementById("stat-streak").textContent = streak;
+      } catch (err) {
+        console.error("Error loading dashboard stats:", err);
+        // leave default values
+      }
+    }
+
+    // Call on page load
+    loadDashboardStats();
+  </script>
+
+</body>
+</html>
