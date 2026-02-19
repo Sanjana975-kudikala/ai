@@ -1,292 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>AI Interview Session – Job Talk AI</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8" />
+<title>AI Interview – Job Talk AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top left, #e0f7fa 0, #f4f7fa 40%, #ecf4ff 100%);
-      color: #1f2937;
-    }
-
-    /* ---------- HEADER ---------- */
-    header {
-      background: linear-gradient(90deg, #00bcd4, #00acc1);
-      color: #fff;
-      padding: 14px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 600;
-    }
-
-    /* ---------- MAIN ---------- */
-    main {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 16px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-    }
-
-    .interview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .interview-title {
-      font-size: 22px;
-      font-weight: 600;
-    }
-
-    .pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #e0f7fa;
-      color: #007c91;
-    }
-
-    /* ---------- QUESTION ---------- */
-    .question-box {
-      background: #f4fbfd;
-      border: 1px solid #e0edf2;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .question-label {
-      font-size: 12px;
-      color: #607d8b;
-      margin-bottom: 6px;
-    }
-
-    .question-text {
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.5;
-    }
-
-    /* ---------- VOICE CONTROLS ---------- */
-    .voice-controls {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .btn {
-      flex: 1;
-      min-width: 160px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: none;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #00bcd4, #00acc1);
-      color: white;
-      box-shadow: 0 8px 18px rgba(0,188,212,0.35);
-    }
-
-    .btn-secondary {
-      background: #e0f7fa;
-      color: #007c91;
-      box-shadow: 0 6px 14px rgba(0,188,212,0.18);
-    }
-
-    .btn-danger {
-      background: #ffecec;
-      color: #c62828;
-    }
-
-    /* ---------- TRANSCRIPT ---------- */
-    .transcript {
-      background: #fafafa;
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 14px;
-      color: #374151;
-      min-height: 90px;
-      border: 1px solid #e5e7eb;
-    }
-
-    .transcript span {
-      color: #9ca3af;
-    }
-
-    /* ---------- STATUS ---------- */
-    .status {
-      margin-top: 14px;
-      font-size: 13px;
-      color: #007c91;
-      font-weight: 500;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 12px 16px;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top left,#e0f7fa 0,#f4f7fa 40%,#ecf4ff 100%);
+  color:#222;
+}
+header{
+  background:linear-gradient(90deg,#00bcd4,#00acc1);
+  color:white;
+  padding:14px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{
+  width:34px;height:34px;border-radius:12px;
+  background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;font-weight:700
+}
+main{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 16px;
+}
+.card{
+  background:white;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 14px 32px rgba(15,81,115,.16);
+  display:flex;
+  flex-direction:column;
+  height:75vh;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.pill{
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:#e0f7fa;
+  color:#007c91;
+}
+.chat{
+  flex:1;
+  overflow-y:auto;
+  padding:10px;
+  border:1px solid #e0edf2;
+  border-radius:14px;
+  background:#f9feff;
+  margin-bottom:14px;
+}
+.msg{
+  max-width:75%;
+  padding:10px 14px;
+  border-radius:14px;
+  margin-bottom:10px;
+  font-size:14px;
+  line-height:1.4;
+}
+.ai{background:#e0f7fa;color:#004d57}
+.user{background:#00bcd4;color:white;margin-left:auto}
+.controls{display:flex;gap:10px}
+.btn{
+  flex:1;padding:10px;border-radius:999px;border:none;
+  font-weight:600;cursor:pointer
+}
+.play{background:#e0f7fa;color:#007c91}
+.start{background:linear-gradient(135deg,#00bcd4,#00acc1);color:white}
+.stop{background:#ffecec;color:#c62828}
+.status{margin-top:8px;font-size:13px;color:#007c91}
+</style>
 </head>
+
 <body>
 
 <header>
   <div class="brand">
     <div class="brand-logo">JT</div>
-    <div class="brand-title">Job Talk AI</div>
+    <strong>Job Talk AI</strong>
   </div>
-  <div class="pill">Live Interview</div>
+  <div class="pill" id="levelPill"></div>
 </header>
 
 <main>
-  <section class="card">
+<section class="card">
 
-    <div class="interview-header">
-      <div class="interview-title">AI Interview – Software Engineer</div>
-      <div class="pill">Advanced Level</div>
-    </div>
+  <div class="topbar">
+    <strong id="titleText"></strong>
+    <span class="pill">LIVE</span>
+  </div>
 
-    <!-- Question -->
-    <div class="question-box">
-      <div class="question-label">AI Interviewer asks:</div>
-      <div class="question-text" id="questionText">
-        Tell me about yourself and walk me through your technical background.
-      </div>
-    </div>
+  <div class="chat" id="chatBox"></div>
 
-    <!-- Voice Controls -->
-    <div class="voice-controls">
-      <button class="btn btn-secondary" onclick="playQuestion()">
-        🔊 Play Question
-      </button>
+  <div class="controls">
+    <button class="btn play" onclick="playQuestion()">🔊 Play</button>
+    <button class="btn start" onclick="startRecording()">🎙 Answer</button>
+    <button class="btn stop" onclick="stopRecording()">⏹ Stop</button>
+  </div>
 
-      <button class="btn btn-primary" onclick="startRecording()">
-        🎙️ Start Answer
-      </button>
+  <div class="status" id="status">Connecting to interviewer…</div>
 
-      <button class="btn btn-danger" onclick="stopRecording()">
-        ⏹ Stop
-      </button>
-    </div>
-
-    <!-- Transcript -->
-    <div class="transcript" id="transcript">
-      <span>Your spoken answer will appear here...</span>
-    </div>
-
-    <div class="status" id="status">
-      Waiting for your response…
-    </div>
-
-  </section>
+</section>
 </main>
 
 <script>
-  // ---------- TEXT TO SPEECH ----------
-  function playQuestion() {
-    const text = document.getElementById("questionText").innerText;
-    const speech = new SpeechSynthesisUtterance(text);
-    speech.lang = "en-US";
-    speech.rate = 1;
-    speechSynthesis.speak(speech);
+if(localStorage.getItem("loggedIn")!=="true") location.href="login.html";
+
+const user=JSON.parse(localStorage.getItem("user"));
+const company=localStorage.getItem("targetCompany");
+const role=localStorage.getItem("targetRole");
+const level=localStorage.getItem("interviewLevel");
+
+if(!company||!role||!level){
+  alert("Interview setup missing");
+  location.href="company.html";
+}
+
+document.getElementById("titleText").textContent=`${role} Interview – ${company}`;
+document.getElementById("levelPill").textContent=
+  level==="basic" ? "Basic Level" : "Advanced Level";
+
+const chatBox=document.getElementById("chatBox");
+const statusEl=document.getElementById("status");
+
+let recognition;
+let history=[];
+let currentQuestion="";
+
+function addMessage(text,type){
+  const div=document.createElement("div");
+  div.className=`msg ${type}`;
+  div.textContent=text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop=chatBox.scrollHeight;
+}
+
+function speak(text){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";
+  speechSynthesis.speak(u);
+}
+
+function updateStatus(t){statusEl.textContent=t}
+
+/* ---- Interview Start ---- */
+async function startInterviewSession(){
+  updateStatus("Interviewer is joining...");
+
+  const res=await fetch("/start-interview-session",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:user.email,company,role,level})
+  });
+
+  const data=await res.json();
+
+  currentQuestion=data.firstQuestion;
+  history=data.history;
+
+  addMessage(currentQuestion,"ai");
+  speak(currentQuestion);
+
+  updateStatus("Please answer when ready");
+}
+
+function playQuestion(){
+  if(currentQuestion) speak(currentQuestion);
+}
+
+/* ---- Voice Input ---- */
+function startRecording(){
+  if(!("webkitSpeechRecognition"in window)){
+    alert("Speech recognition not supported");
+    return;
   }
 
-  // ---------- SPEECH TO TEXT ----------
-  let recognition;
-  let finalTranscript = "";
+  recognition=new webkitSpeechRecognition();
+  recognition.lang="en-US";
+  recognition.interimResults=true;
 
-  function startRecording() {
-    if (!("webkitSpeechRecognition" in window)) {
-      alert("Speech recognition not supported in this browser.");
-      return;
+  let finalText="";
+  updateStatus("Listening...");
+
+  recognition.onresult=e=>{
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal) finalText+=e.results[i][0].transcript+" ";
     }
+  };
 
-    recognition = new webkitSpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.continuous = true;
-    recognition.interimResults = true;
-
-    finalTranscript = "";
-    document.getElementById("transcript").innerHTML = "";
-    document.getElementById("status").textContent = "🎧 Listening... Speak clearly.";
-
-    recognition.onresult = (event) => {
-      let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        const text = event.results[i][0].transcript;
-        if (event.results[i].isFinal) {
-          finalTranscript += text + " ";
-        } else {
-          interim += text;
-        }
-      }
-      document.getElementById("transcript").innerHTML =
-        `<strong>${finalTranscript}</strong> <span>${interim}</span>`;
-    };
-
-    recognition.start();
-  }
-
-  function stopRecording() {
-    if (recognition) {
-      recognition.stop();
-      document.getElementById("status").textContent =
-        "✅ Answer recorded. Waiting for next question...";
+  recognition.onend=()=>{
+    if(finalText.trim()){
+      addMessage(finalText.trim(),"user");
+      submitAnswer(finalText.trim());
+    }else{
+      updateStatus("No response detected");
     }
+  };
+
+  recognition.start();
+}
+
+function stopRecording(){
+  if(recognition) recognition.stop();
+}
+
+/* ---- Continue Interview ---- */
+async function submitAnswer(answer){
+  updateStatus("Interviewer evaluating your answer...");
+
+  const res=await fetch("/continue-interview",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      email:user.email,
+      company,
+      role,
+      level,
+      userAnswer:answer,
+      history
+    })
+  });
+
+  const data=await res.json();
+  history=data.history;
+
+  addMessage(`(${data.score}/10) ${data.feedback}`,"ai");
+
+  if(data.nextQuestion.includes("concluded")){
+    addMessage(data.nextQuestion,"ai");
+    speak("The interview has concluded. Thank you.");
+    updateStatus("Interview completed");
+    setTimeout(()=>location.href="dashboard.html",5000);
+    return;
   }
+
+  currentQuestion=data.nextQuestion;
+  addMessage(currentQuestion,"ai");
+  speak(currentQuestion);
+  updateStatus("Your turn to answer");
+}
+
+document.addEventListener("DOMContentLoaded",startInterviewSession);
 </script>
 
 </body>

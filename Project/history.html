@@ -15,36 +15,78 @@
       <thead>
         <tr>
           <th>Date</th>
-          <th>Job Role</th>
-          <th>Score</th>
-          <th>Feedback</th>
+          <th>Time</th>
+          <th>Score (0-10)</th>
           <th>Report</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td>2025-04-20</td>
-          <td>Frontend Developer</td>
-          <td>84%</td>
-          <td>Strong communication, improve tech depth</td>
-          <td><button class="btn">View</button></td>
-        </tr>
-        <tr>
-          <td>2025-04-15</td>
-          <td>Java Backend Intern</td>
-          <td>76%</td>
-          <td>Good structure, needs confidence</td>
-          <td><button class="btn">View</button></td>
-        </tr>
-        <tr>
-          <td>2025-04-10</td>
-          <td>Software Engineer</td>
-          <td>89%</td>
-          <td>Excellent overall</td>
-          <td><button class="btn">View</button></td>
-        </tr>
+      <tbody id="history-body">
+        <tr><td colspan="4" id="loading-message">Loading history...</td></tr>
       </tbody>
     </table>
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="dashboard.html" class="btn" style="background-color: #00bcd4; text-decoration: none; padding: 10px 20px; color: white; border-radius: 6px;">← Back to Dashboard</a>
+    </div>
   </div>
+
+<script>
+    // Auth guard and user data retrieval
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+
+    const user = JSON.parse(localStorage.getItem("user")) || {};
+    const userEmail = user.email;
+    const historyBody = document.getElementById("history-body");
+    const loadingMessage = document.getElementById("loading-message");
+
+    if (!userEmail) {
+        historyBody.innerHTML = '<tr><td colspan="4">Error: User email not found. Please log in again.</td></tr>';
+    }
+
+    async function fetchHistory() {
+        try {
+            const res = await fetch(`/interview-history?email=${encodeURIComponent(userEmail)}`);
+            const data = await res.json();
+
+            if (!res.ok) {
+                historyBody.innerHTML = `<tr><td colspan="4">Error: ${data.message || 'Failed to fetch data.'}</td></tr>`;
+                return;
+            }
+
+            const history = data.history || [];
+
+            if (history.length === 0) {
+                historyBody.innerHTML = '<tr><td colspan="4">You have not completed any mock interview sessions yet.</td></tr>';
+                return;
+            }
+
+            // Render the history table
+            historyBody.innerHTML = ''; // Clear loading message
+
+            history.forEach(session => {
+                const row = historyBody.insertRow();
+                
+                // You can only display date, time, and score as only these are stored in the InterviewSession model.
+                row.insertCell(0).textContent = session.date;
+                row.insertCell(1).textContent = session.time;
+                row.insertCell(2).textContent = session.score === null ? 'N/A' : `${session.score}/10`;
+                
+                // Since the full feedback/report is NOT stored in the InterviewSession model,
+                // the "View" button is just a placeholder action for now.
+                const reportCell = row.insertCell(3);
+                reportCell.innerHTML = `<button class="btn" onclick="alert('Viewing detailed reports requires storing full feedback in the database.')">View</button>`;
+            });
+
+        } catch (err) {
+            console.error("Fetch history error:", err);
+            historyBody.innerHTML = '<tr><td colspan="4">Server connection error. Please try again later.</td></tr>';
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", fetchHistory);
+</script>
+
 </body>
 </html>

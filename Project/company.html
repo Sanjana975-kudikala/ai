@@ -226,51 +226,77 @@
   const user = JSON.parse(localStorage.getItem("user")) || {};
   document.getElementById("userName").textContent = user.username || "User";
 
-  function checkEligibility() {
-    const company = document.getElementById("company").value.trim();
-    const role = document.getElementById("role").value.trim();
+  async function checkEligibility() {
+  const company = document.getElementById("company").value.trim();
+  const role = document.getElementById("role").value.trim();
 
-    if (!company || !role) {
-      alert("Please enter both company and role");
-      return;
-    }
+  if (!company || !role) {
+    alert("Please enter both company and role");
+    return;
+  }
 
-    const resume = localStorage.getItem("resumeExtracted");
-    if (!resume) {
-      alert("Please upload your resume first.");
-      location.href = "resume.html";
-      return;
-    }
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user?.email) {
+    alert("Login again");
+    return;
+  }
 
-    // 🔹 Simple eligibility simulation
-    const matchPercentage = Math.floor(Math.random() * 40) + 10; // 10–50%
+  const resultBox = document.getElementById("resultBox");
+  const nextBtn = document.getElementById("nextBtn");
 
-    const resultBox = document.getElementById("resultBox");
-    const nextBtn = document.getElementById("nextBtn");
+  resultBox.style.display = "block";
+  resultBox.className = "result-box";
+  resultBox.innerHTML = "Checking eligibility using AI...";
 
-    resultBox.style.display = "block";
+  try {
+    const res = await fetch("/check-eligibility", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: user.email,
+        company,
+        role
+      })
+    });
 
-    if (matchPercentage >= 25) {
-      resultBox.className = "result-box success";
-      resultBox.innerHTML = `
-        ✅ Resume Match: <strong>${matchPercentage}%</strong><br>
-        You are eligible to attempt the interview for <strong>${role}</strong> at <strong>${company}</strong>.
-      `;
-      nextBtn.style.display = "block";
-    } else {
+    const data = await res.json();
+
+    if (!res.ok) {
       resultBox.className = "result-box warning";
-      resultBox.innerHTML = `
-        ⚠ Resume Match: <strong>${matchPercentage}%</strong><br>
-        Your resume needs improvement before attempting this role.
-      `;
-      nextBtn.style.display = "none";
+      resultBox.innerHTML = data.message || "Failed to check eligibility";
+      return;
     }
 
-    // Save selection
     localStorage.setItem("targetCompany", company);
     localStorage.setItem("targetRole", role);
-    localStorage.setItem("matchPercentage", matchPercentage);
+    localStorage.setItem("matchPercentage", data.matchPercentage);
+    localStorage.setItem("firstQuestion", data.firstQuestion);
+
+    if (true) {
+  resultBox.className = "result-box success";
+  resultBox.innerHTML = `
+    ✅ Resume Match: <strong>${data.matchPercentage}%</strong><br>
+    ${data.reason}
+  `;
+} else {
+  resultBox.className = "result-box warning";
+  resultBox.innerHTML = `
+    ⚠ Resume Match: <strong>${data.matchPercentage}%</strong><br>
+    ${data.reason}<br><br>
+    👉 You can still attend a <strong>practice interview</strong> to improve your skills.
+  `;
+}
+
+/* ALWAYS allow interview */
+nextBtn.style.display = "block";
+
+
+  } catch (err) {
+    console.error(err);
+    resultBox.className = "result-box warning";
+    resultBox.innerHTML = "Server error while checking eligibility";
   }
+}
 </script>
 
 </body>
